@@ -1,5 +1,8 @@
 {
-    "extends": ["config:base"],
+    "extends": [
+        "config:base",
+        "github>TractorZoom/renovate-config:regular-updates"
+    ],
     "prConcurrentLimit": 5,
     "prHourlyLimit": 10,
     "automerge": true,
