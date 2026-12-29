@@ -43,7 +43,7 @@
         "uuid": "11.1.1"
     },
     "dependencies": {
-        "mysql2": "3.9.8"
+        "mysql2": "3.23.1"
     },
     "config": {
         "commitizen": {
