@@ -63,4 +63,17 @@ describe('A Stream Query Function', () => {
         // then: createPool was called with ssl from dbConfig (not default {})
         expect(createPool).toHaveBeenCalledWith(expect.objectContaining({ ssl: sslConfig }));
     });
+
+    it('should pass the server public key to the pool', async () => {
+        const dbConfig = { ssl: null, serverPublicKey: chance.string() };
+        const stream = {
+            once: jest.fn((event, callback) => event === 'fields' && callback()),
+            removeListener: jest.fn(),
+        };
+        (createPool as jest.Mock).mockReturnValue({ pool: { query: () => ({ stream: () => stream }) } });
+
+        await streamQuery(chance.string(), dbConfig);
+
+        expect(createPool).toHaveBeenCalledWith(expect.objectContaining(dbConfig));
+    });
 });

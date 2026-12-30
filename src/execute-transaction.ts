@@ -14,6 +14,7 @@ export async function executeTransaction(queries: string[], dbConfig: Connection
             password: dbConfig.password,
             user: dbConfig.user,
             ssl: dbConfig.ssl !== undefined ? dbConfig.ssl : {},
+            serverPublicKey: dbConfig.serverPublicKey,
         });
 
         conn = await pool.getConnection();

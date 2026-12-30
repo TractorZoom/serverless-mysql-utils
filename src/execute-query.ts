@@ -27,6 +27,7 @@ async function wrap<T extends RowData[] | QueryInfo>(
         password: dbConfig.password,
         user: dbConfig.user,
         ssl: dbConfig.ssl !== undefined ? dbConfig.ssl : {},
+        serverPublicKey: dbConfig.serverPublicKey,
     });
 
     let data: T;

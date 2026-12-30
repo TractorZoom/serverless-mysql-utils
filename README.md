@@ -48,3 +48,7 @@ export const getItems = async () => {
     return response;
 };
 ```
+
+##### Connections without TLS
+
+The library uses TLS unless you set `ssl` to another value, such as `null`. Without TLS, a `caching_sha2_password` server can ask for full authentication. In that case, set `serverPublicKey` in the config object to the trusted RSA public key of the server.
