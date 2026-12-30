@@ -25,12 +25,13 @@ npm i @tractorzoom/serverless-mysql-utils
 ##### Usage:
 
 The following environment variables must be set or a config object must be passed as a second arg to `executeQuery` to make the connection with mysql:
-| variable | type | description |
-| --------- | ------ | ------------------------------- |
-| database | string | mame of the database to use for this connection |
-| host | string | the hostname of the database you are connecting to |
-| user | string | the mysql user to authenticate as |
-| password | string | the password of that mysql user |
+
+| variable | type   | description                                        |
+| -------- | ------ | -------------------------------------------------- |
+| database | string | mame of the database to use for this connection    |
+| host     | string | the hostname of the database you are connecting to |
+| user     | string | the mysql user to authenticate as                  |
+| password | string | the password of that mysql user                    |
 
 ```js
 import dbConfig from './config';
