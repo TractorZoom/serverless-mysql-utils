@@ -25,12 +25,13 @@ npm i @tractorzoom/serverless-mysql-utils
 ##### Usage:
 
 The following environment variables must be set or a config object must be passed as a second arg to `executeQuery` to make the connection with mysql:
-| variable | type | description |
-| --------- | ------ | ------------------------------- |
-| database | string | mame of the database to use for this connection |
-| host | string | the hostname of the database you are connecting to |
-| user | string | the mysql user to authenticate as |
-| password | string | the password of that mysql user |
+
+| variable | type   | description                                        |
+| -------- | ------ | -------------------------------------------------- |
+| database | string | mame of the database to use for this connection    |
+| host     | string | the hostname of the database you are connecting to |
+| user     | string | the mysql user to authenticate as                  |
+| password | string | the password of that mysql user                    |
 
 ```js
 import dbConfig from './config';
@@ -48,3 +49,7 @@ export const getItems = async () => {
     return response;
 };
 ```
+
+##### Connections without TLS
+
+The library uses TLS unless you set `ssl` to another value, such as `null`. Without TLS, a `caching_sha2_password` server can ask for full authentication. In that case, set `serverPublicKey` in the config object to the trusted RSA public key of the server.

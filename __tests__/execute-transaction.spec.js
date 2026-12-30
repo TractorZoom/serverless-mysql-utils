@@ -53,6 +53,14 @@ describe('execute Transaction', () => {
         expect(getPool).toHaveBeenCalledWith(expect.objectContaining({ ssl: dbConfig.ssl }));
     });
 
+    it('should pass the server public key to the pool', async () => {
+        const dbConfig = { ssl: null, serverPublicKey: chance.string() };
+
+        await executeTransaction([], dbConfig);
+
+        expect(getPool).toHaveBeenCalledWith(expect.objectContaining(dbConfig));
+    });
+
     it('should successfully query mysql on the first try', async () => {
         // given
         const dbConfig = {

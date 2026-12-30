@@ -16,6 +16,7 @@ export const streamQuery = (
             password: dbConfig.password,
             user: dbConfig.user,
             ssl: dbConfig.ssl !== undefined ? dbConfig.ssl : {},
+            serverPublicKey: dbConfig.serverPublicKey,
         });
 
         const queryStream = pool.pool.query(query).stream(streamOptions);
