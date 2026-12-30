@@ -1,7 +1,7 @@
 {
     "extends": [
         "config:base",
-        "github>TractorZoom/renovate-config:regular-updates"
+        "local>TractorZoom/renovate-config:regular-updates"
     ],
     "prConcurrentLimit": 5,
     "prHourlyLimit": 10,
